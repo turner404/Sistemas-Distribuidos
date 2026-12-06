@@ -1,10 +1,12 @@
-# Atividade 2 – Sockets UDP em Java
+# Atividade 2 – Sockets UDP
 
-Questão 01: Augusto Maccagnan Mendes · Questão 02: Victórya Carolina Guimarães da Luz
+Questão 01 (Java): Augusto Maccagnan Mendes · Questão 02 (Go): Victórya Carolina Guimarães da Luz
 
-Requisito: JDK 11 ou superior. Nenhuma biblioteca externa é necessária. Cada programa roda em um terminal diferente, dentro da pasta da sua questão.
+Cada programa roda em um terminal diferente, dentro da pasta da sua questão.
 
-## Questão 1 – Chat P2P
+## Questão 01 – Chat P2P (Java)
+
+Requisito: JDK 11 ou superior.
 
 ```
 cd questao_01
@@ -14,12 +16,14 @@ java ChatUDP.java bia 5002 127.0.0.1:5001
 
 Detalhes em `questao_01/README.md`.
 
-## Questão 2 – Upload de arquivos
+## Questão 02 – Upload de arquivos (Go)
+
+Requisito: Go 1.22 ou superior.
 
 ```
 cd questao_02
-java ServidorUDP.java
-java ClienteUDP.java
+go run ./servidor
+go run ./cliente
 ```
 
 O protocolo está especificado em `questao_02/README.md`.

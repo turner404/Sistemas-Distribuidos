@@ -1,4 +1,7 @@
 *.class
+*.exe
 servidor_arquivos/
 cliente_arquivos/
 servidor.log*
+questao_02/servidor_udp
+questao_02/cliente_udp
