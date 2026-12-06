@@ -1,0 +1,17 @@
+[
+  {"id": 1,  "usuario": "@torcedor_rubro",  "data": "2026-11-20 19:02", "texto": "Que GOL do Flamengo no fim do jogo! Esse atacante está voando no Brasileirão."},
+  {"id": 2,  "usuario": "@volei_br",        "data": "2026-11-20 19:05", "texto": "Bloqueio perfeito da seleção de vôlei, levantador jogou demais hoje!"},
+  {"id": 3,  "usuario": "@cesta3",          "data": "2026-11-20 19:07", "texto": "Que enterrada no último quarto! A NBA está cada vez melhor."},
+  {"id": 4,  "usuario": "@chef_ana",        "data": "2026-11-20 19:10", "texto": "Receita de bolo de cenoura com cobertura de chocolate, quem quer?"},
+  {"id": 5,  "usuario": "@verdao_sempre",   "data": "2026-11-20 19:12", "texto": "Palmeiras precisa de um goleiro novo para a Libertadores."},
+  {"id": 6,  "usuario": "@superliga",       "data": "2026-11-20 19:15", "texto": "Superliga de volei começa sábado. Quem vai ser o melhor ponteiro?"},
+  {"id": 7,  "usuario": "@clima_agora",     "data": "2026-11-20 19:18", "texto": "Previsão de chuva forte para o fim de semana em Curitiba."},
+  {"id": 8,  "usuario": "@nbb_oficial",     "data": "2026-11-20 19:20", "texto": "Arremesso de três no estouro do cronômetro! O NBB está pegando fogo no basquete."},
+  {"id": 9,  "usuario": "@timao",           "data": "2026-11-20 19:22", "texto": "Corinthians vence o clássico e sobe na tabela do futebol brasileiro."},
+  {"id": 10, "usuario": "@dev_python",      "data": "2026-11-20 19:25", "texto": "Terminei meu primeiro projeto com RabbitMQ hoje!"},
+  {"id": 11, "usuario": "@saque_viagem",    "data": "2026-11-20 19:27", "texto": "Que saque! Ace no set decisivo do vôlei feminino."},
+  {"id": 12, "usuario": "@lakers_fan",      "data": "2026-11-20 19:30", "texto": "Lakers perderam de novo, a defesa no basquete está horrível."},
+  {"id": 13, "usuario": "@copa_mundo",      "data": "2026-11-20 19:32", "texto": "Faltam poucos dias para a Copa, a convocação do futebol saiu hoje."},
+  {"id": 14, "usuario": "@cinefilo",        "data": "2026-11-20 19:35", "texto": "Assisti um filme ótimo ontem, recomendo muito."},
+  {"id": 15, "usuario": "@geral_esportes",  "data": "2026-11-20 19:38", "texto": "   Final de semana tem futebol, vôlei e basquete na TV, mas o gol mais bonito foi do Grêmio!   "}
+]
