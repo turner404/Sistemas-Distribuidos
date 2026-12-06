@@ -1,0 +1,57 @@
+// Contrato gRPC do serviço de filmes (coleção "movies" da base sample_mflix).
+// Este mesmo arquivo gera o código do servidor (Python) e do cliente (Java).
+syntax = "proto3";
+
+package filmes;
+
+option java_package = "filmes.pb";
+option java_multiple_files = true;
+
+// Campos de um filme (imdb, tomatoes e awards foram ignorados).
+message Filme {
+  string id = 1;                  // _id do MongoDB (ObjectId em hexadecimal)
+  string title = 2;
+  int32 year = 3;
+  int32 runtime = 4;              // duração em minutos
+  repeated string genres = 5;
+  repeated string cast = 6;
+  repeated string directors = 7;
+  repeated string countries = 8;
+  string plot = 9;
+  string fullplot = 10;
+  string rated = 11;
+  string type = 12;               // "movie" ou "series"
+  string released = 13;           // data no formato AAAA-MM-DD
+  int32 num_mflix_comments = 14;
+  string lastupdated = 15;        // preenchido pelo servidor
+}
+
+message FilmeId {
+  string id = 1;
+}
+
+message Ator {
+  string nome = 1;
+}
+
+message Categoria {
+  string nome = 1;
+}
+
+message ListaFilmes {
+  repeated Filme filmes = 1;
+}
+
+message Vazio {}
+
+service FilmeService {
+  // CRUD
+  rpc Criar(Filme) returns (Filme);
+  rpc Buscar(FilmeId) returns (Filme);
+  rpc Atualizar(Filme) returns (Filme);
+  rpc Remover(FilmeId) returns (Vazio);
+
+  // Listagens
+  rpc ListarPorAtor(Ator) returns (ListaFilmes);
+  rpc ListarPorCategoria(Categoria) returns (ListaFilmes);
+}
