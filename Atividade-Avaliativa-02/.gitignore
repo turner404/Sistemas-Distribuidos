@@ -1,0 +1,4 @@
+*.class
+servidor_arquivos/
+cliente_arquivos/
+servidor.log*
