@@ -1,0 +1,50 @@
+// Representação externa de dados das mensagens trocadas pelo socket TCP.
+// Este mesmo arquivo gera o código do servidor (Python) e do cliente (Java).
+syntax = "proto3";
+
+package filmes;
+
+option java_package = "filmes.pb";
+option java_multiple_files = true;
+
+// Campos de um filme da coleção "movies" (imdb, tomatoes e awards foram ignorados).
+message Filme {
+  string id = 1;                  // _id do MongoDB (ObjectId em hexadecimal)
+  string title = 2;
+  int32 year = 3;
+  int32 runtime = 4;              // duração em minutos
+  repeated string genres = 5;
+  repeated string cast = 6;
+  repeated string directors = 7;
+  repeated string countries = 8;
+  string plot = 9;
+  string fullplot = 10;
+  string rated = 11;
+  string type = 12;               // "movie" ou "series"
+  string released = 13;           // data no formato AAAA-MM-DD
+  int32 num_mflix_comments = 14;
+  string lastupdated = 15;        // preenchido pelo servidor
+}
+
+// Cliente -> Servidor
+message Requisicao {
+  enum Operacao {
+    CRIAR = 0;
+    BUSCAR = 1;
+    ATUALIZAR = 2;
+    REMOVER = 3;
+    LISTAR_POR_ATOR = 4;
+    LISTAR_POR_CATEGORIA = 5;
+  }
+  Operacao operacao = 1;
+  Filme filme = 2;     // usado em CRIAR e ATUALIZAR
+  string id = 3;       // usado em BUSCAR e REMOVER
+  string filtro = 4;   // nome do ator ou da categoria nas listagens
+}
+
+// Servidor -> Cliente
+message Resposta {
+  bool sucesso = 1;
+  string erro = 2;               // mensagem de erro quando sucesso = false
+  repeated Filme filmes = 3;     // um filme (CRUD) ou vários (listagens)
+}
