@@ -4,41 +4,50 @@
 
 **Data de criação:** 25/11/2026
 
-## 1. Como Compilar
 
-***Requisito: Ter o JDK instalado.***
-
-```
-javac *.java
-```
-
-Ou, caso o makefile esteja disponível:
-
-```
-make
-```
-
-## 2. Como Executar
-
-Não há servidor: cada participante é um par (peer). Abra um terminal para cada pessoa.
-
-```
-java ChatUDP.java <apelido> <porta> [host:porta ...]
-```
+## Argumentos
 
 - `<apelido>`: de 1 a 64 bytes.
 - `<porta>`: porta UDP local onde o par recebe mensagens.
-- `[host:porta ...]`: pares que já se conhece (opcional).
+- `[host:porta ...]`: especificar servidor diretório (opcional).
 
-Quem recebe uma mensagem guarda o endereço do remetente, então basta um lado conhecer o outro:
+## 1. Como Executar
 
-**Terminal 1:** `java ChatUDP.java ana 5001`
+### Java
 
-**Terminal 2:** `java ChatUDP.java bia 5002 127.0.0.1:5001`
+Servidor TCP Diretório
 
-Com mais pessoas, cada nova pessoa informa o endereço de quem já está no chat.
+```
+cd questao_01/java
+java ./servidor/Servidor.java
+```
 
-## 3. Formato da Mensagem
+Cliente
+
+```
+cd questao_01/java
+java ./cliente/Cliente.java ana 5001
+java ./cliente/Cliente.java bia 5002 127.0.0.1:9000
+```
+
+### Go
+
+Servidor TCP Diretório
+
+```
+cd questao_01/go
+go run ./servidor/servidor.go
+```
+
+Cliente
+
+```
+cd questao_01/go
+go run ./cliente/cliente.go ana 5001
+go run ./cliente/cliente.go bia 5002 127.0.0.1:9000
+```
+
+## 2. Formato da Mensagem
 
 | Campo        | Tamanho          |
 |--------------|------------------|
@@ -52,9 +61,11 @@ Tipos: `1` mensagem normal, `2` emoji, `3` URL, `4` ECHO.
 
 **ECHO:** quem recebe um ECHO devolve exatamente o mesmo pacote para quem enviou. Quando o ECHO volta com o próprio apelido, o programa mostra que aquele par está ativo.
 
-**Emoji:** é enviado o código (ex.: `:)`) e quem recebe mostra o ícone correspondente (😀). Códigos: `:)` `:(` `:D` `;)` `<3` `:O`.
+**Emoji:** é enviado o código (ex.: `:feliz:`) e quem recebe mostra o ícone correspondente (😀). Códigos: `:feliz:` `:triste:` `:rindo:` `:coracao:` `:joia:`.
 
 ## 4. Bibliotecas Usadas
+
+### Java
 
 Apenas bibliotecas padrão do Java SE:
 
@@ -64,6 +75,14 @@ Apenas bibliotecas padrão do Java SE:
 * **`java.util.*`** (`Scanner`, `Set`, `Map`): leitura do teclado, lista de pares e tabela de emojis.
 
 Uma `Thread` separada fica recebendo mensagens enquanto a principal lê o teclado.
+
+### Go
+
+* **`bufio`**: buffer utilizado na comunicação UDP.
+* **`fmt`**: padrão de formatação do Go.
+* **`net`**: implementação de sockets de Go.
+* **`strings`**: manipulação de string das mensagens.
+* **`sync`**: controle entre threads para atualização da lista de pares.
 
 ## 5. Exemplo de Uso
 

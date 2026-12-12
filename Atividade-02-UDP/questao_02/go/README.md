@@ -5,7 +5,7 @@
 **Data de criação:** 25/11/2026
 
 
-Implementação em **Go**. O chat da Questão 01 foi feito em Java.
+Implementação em **Go**.
 
 ## 1. Como Compilar
 

@@ -1,0 +1,5 @@
+*.class
+*.exe
+servidor_arquivos/
+cliente_arquivos/
+servidor.log*
